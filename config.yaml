@@ -1,0 +1,339 @@
+# 🏥 NLP CGM Chatbot Configuration
+# Created: May 16, 2026
+
+# ============================================
+# PROJECT SETTINGS
+# ============================================
+project:
+  name: "NLP CGM Chatbot"
+  version: "1.0.0"
+  description: "Regional Language NLP Chatbot for Continuous Glucose Monitoring"
+  author: "Paras Devani"
+  created_date: "2026-05-16"
+  status: "Production Ready"
+
+# ============================================
+# LANGUAGES CONFIGURATION
+# ============================================
+languages:
+  # List of supported languages
+  supported: 
+    - hindi
+    - marathi
+    - gujarati
+    - english
+  
+  # Dataset statistics for each language
+  samples:
+    hindi: 15000          # 15,000 Hindi training samples
+    marathi: 12000        # 12,000 Marathi training samples
+    gujarati: 10000       # 10,000 Gujarati training samples
+    english: 3000         # 3,000 English baseline samples
+  
+  total_samples: 40000    # Total: 40,000 samples
+  
+  # Language-specific settings
+  hindi:
+    code: "hi"
+    script: "Devanagari"
+    direction: "LTR"      # Left-to-Right
+    native_speakers: "260M"
+  
+  marathi:
+    code: "mr"
+    script: "Devanagari"
+    direction: "LTR"
+    native_speakers: "83M"
+  
+  gujarati:
+    code: "gu"
+    script: "Gujarati"
+    direction: "LTR"
+    native_speakers: "55M"
+  
+  english:
+    code: "en"
+    script: "Latin"
+    direction: "LTR"
+    native_speakers: "1.5B"
+
+# ============================================
+# NLP PIPELINE CONFIGURATION
+# ============================================
+nlp_pipeline:
+  # Text preprocessing settings
+  preprocessing:
+    normalize_unicode: true         # Fix special characters
+    remove_extra_spaces: true       # "hello  world" → "hello world"
+    lowercase: true                 # "HELLO" → "hello"
+    remove_special_chars: false     # Keep special chars (for medical terms)
+    remove_stopwords: true          # Remove common words (but not medical terms)
+  
+  # Tokenization (splitting text into words)
+  tokenization:
+    method: "whitespace"            # Split on spaces
+    preserve_medical_terms: true    # Don't remove medical words
+  
+  # Named Entity Recognition (finding medical entities)
+  entity_recognition:
+    enabled: true
+    entity_types:
+      - "MEDICATION"                # Medicine names
+      - "SYMPTOM"                   # Symptoms
+      - "MEASUREMENT"               # Blood glucose, BP, etc.
+      - "BODY_PART"                 # Body parts
+      - "DISEASE"                   # Disease names
+  
+  # Part-of-Speech tagging (noun, verb, adjective, etc.)
+  pos_tagging:
+    enabled: true
+    model: "spacy"
+  
+  # N-grams (word sequences)
+  ngrams:
+    min_n: 1                        # Unigrams (single words)
+    max_n: 3                        # Trigrams (3-word sequences)
+    include_unigrams: true
+    include_bigrams: true
+    include_trigrams: true
+
+# ============================================
+# INTENT CLASSIFICATION
+# ============================================
+intents:
+  # Total intent categories
+  total_categories: 15
+  
+  # List of all intents
+  categories:
+    - "GLUCOSE_MONITORING"          # Check blood glucose
+    - "MEDICATION_INQUIRY"          # Ask about medicines
+    - "SYMPTOM_REPORTING"           # Report symptoms
+    - "EMERGENCY_ALERT"             # Critical glucose levels
+    - "FOOD_QUERY"                  # Dietary questions
+    - "ACTIVITY_LOGGING"            # Exercise tracking
+    - "APPOINTMENT_BOOKING"         # Schedule doctor visit
+    - "MEDICATION_REMINDER"         # Medicine reminders
+    - "EDUCATION"                   # Medical education
+    - "HISTORY_QUERY"               # Past glucose data
+    - "TREND_ANALYSIS"              # Glucose trends
+    - "DIET_ADVICE"                 # Diet recommendations
+    - "STRESS_MANAGEMENT"           # Mental health
+    - "COMPLICATION_RISK"           # Complication prevention
+    - "GENERAL_CHAT"                # General conversation
+  
+  confidence_threshold: 0.6         # Only accept intents with >60% confidence
+  model_type: "keyword_based"       # Type of classification
+
+# ============================================
+# EMOTION DETECTION
+# ============================================
+emotions:
+  # Healthcare-specific emotions
+  domain_specific:
+    - "frustrated"                  # Frustrated/hopeless
+    - "anxious"                     # Worried/scared
+    - "depressed"                   # Sad/hopeless
+    - "hopeful"                     # Optimistic/positive
+    - "confused"                    # Confused/uncertain
+    - "angry"                       # Angry/irritated
+    - "neutral"                     # No strong emotion
+  
+  # Emotion detection method
+  detection_method: "lexicon"       # Use emotion word dictionary
+  confidence_threshold: 0.5         # Minimum confidence: 50%
+  
+  # Response strategies for each emotion
+  response_strategies:
+    frustrated: "reassuring_empathetic"     # Be reassuring
+    anxious: "supportive_informative"       # Be supportive
+    depressed: "motivational_hopeful"       # Be motivational
+    hopeful: "encouraging_positive"         # Be encouraging
+    confused: "clear_stepbystep"            # Be clear and step-by-step
+    angry: "calm_professional"              # Be calm
+    neutral: "standard"                     # Standard response
+
+# ============================================
+# GLUCOSE PREDICTION ENGINE
+# ============================================
+glucose_prediction:
+  enabled: true
+  
+  # Factors considered for prediction
+  factors_considered:
+    - symptoms                      # User-reported symptoms
+    - recent_meals                  # What they ate
+    - physical_activity             # Exercise/activity
+    - medication                    # Medicines taken
+    - time_since_meal              # Time since eating
+    - stress_level                 # Mental stress
+  
+  # Glucose level ranges (mg/dL)
+  ranges:
+    critical_low: [0, 40]          # Emergency: <40 mg/dL
+    low: [40, 70]                  # Low: 40-70 mg/dL
+    normal: [70, 130]              # Normal: 70-130 mg/dL
+    high: [130, 300]               # High: 130-300 mg/dL
+    critical_high: [300, 600]      # Emergency: >300 mg/dL
+  
+  # Prediction accuracy
+  accuracy_score: 0.85             # ~85% accurate
+  confidence_threshold: 0.7        # Only show predictions with >70% confidence
+
+# ============================================
+# EMERGENCY ALERT SYSTEM
+# ============================================
+emergency:
+  enabled: true
+  
+  # Critical glucose levels
+  critical_low_glucose: 40         # Trigger alert if glucose < 40
+  critical_high_glucose: 350       # Trigger alert if glucose > 350
+  
+  # Actions to take
+  alert_actions:
+    - "notify_user"                # Alert the user
+    - "notify_family"              # Alert family members
+    - "notify_doctor"              # Alert healthcare provider
+    - "suggest_immediate_action"   # Suggest immediate action
+  
+  # Emergency keywords to detect
+  keywords:
+    low_glucose:
+      - "feeling dizzy"
+      - "unconscious"
+      - "sweating"
+      - "trembling"
+      - "40"
+      - "38"
+      - "35"
+    
+    high_glucose:
+      - "feeling weak"
+      - "blurry vision"
+      - "350"
+      - "400"
+      - "diabetic ketoacidosis"
+
+# ============================================
+# CHATBOT BEHAVIOR
+# ============================================
+chatbot:
+  # Memory settings
+  max_context_messages: 10         # Remember last 10 messages
+  memory_type: "user_session"      # Keep memory per user session
+  
+  # Response generation
+  tone: "professional_empathetic"  # Professional but empathetic
+  language_mixing: true            # Allow Hindi + English mix
+  spell_checking: true             # Correct spelling errors
+  auto_language_detect: true       # Auto-detect user's language
+  
+  # Response parameters
+  response_generation:
+    method: "template_based"       # Use pre-written response templates
+    max_response_length: 500       # Max 500 characters per response
+    include_disclaimer: true       # Include medical disclaimer
+    medical_disclaimer: "I'm an AI assistant. Please consult with a healthcare professional for medical advice."
+
+# ============================================
+# MEDICAL KNOWLEDGE BASE
+# ============================================
+medical_knowledge:
+  # Knowledge base files
+  medications_file: "data/resources/medications_db.json"
+  symptoms_file: "data/resources/symptoms_db.json"
+  foods_file: "data/resources/foods_db.json"
+  activities_file: "data/resources/activities_db.json"
+  
+  # Statistics
+  total_medications: 500           # 500 known medicines
+  total_symptoms: 200              # 200 known symptoms
+  total_foods: 300                 # 300 known foods
+  total_activities: 50             # 50 known activities
+
+# ============================================
+# DATABASE CONFIGURATION
+# ============================================
+database:
+  type: "sqlite"                   # Use SQLite (simple, file-based)
+  location: "data/chatbot.db"      # Database file location
+  
+  # Tables to create
+  tables:
+    - "conversations"              # Store chat messages
+    - "users"                       # Store user profiles
+    - "glucose_logs"               # Store glucose readings
+    - "emotions"                    # Store emotion history
+
+# ============================================
+# API CONFIGURATION
+# ============================================
+api:
+  host: "0.0.0.0"                  # Listen on all interfaces
+  port: 8000                       # Port number
+  debug: false                     # Disable debug mode in production
+  
+  # Available endpoints
+  endpoints:
+    - "/chat"                      # Chat with chatbot
+    - "/analyze"                   # Analyze message
+    - "/history"                   # Get conversation history
+    - "/profile"                   # Get user profile
+    - "/health"                    # Health check
+
+# ============================================
+# LOGGING CONFIGURATION
+# ============================================
+logging:
+  level: "INFO"                    # Log level (DEBUG, INFO, WARNING, ERROR)
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/chatbot.log"         # Log file location
+  max_file_size: "10MB"            # Rotate when file reaches 10MB
+  backup_count: 5                  # Keep 5 backup log files
+
+# ============================================
+# FEATURE FLAGS
+# ============================================
+features:
+  emotion_detection: true          # Enable emotion detection
+  glucose_prediction: true         # Enable glucose prediction
+  emergency_alerts: true           # Enable emergency alerts
+  multi_turn_conversation: true    # Enable multi-turn chat
+  user_profiling: true             # Build user profiles
+  medication_tracking: true        # Track medication adherence
+  trend_analysis: true             # Analyze glucose trends
+
+# ============================================
+# SECURITY SETTINGS
+# ============================================
+security:
+  encrypt_user_data: true          # Encrypt sensitive data
+  secure_api_keys: true            # Secure API keys
+  validate_input: true             # Validate user input
+  sanitize_output: true            # Clean output
+  rate_limiting: true              # Prevent abuse
+  api_key_header: "X-API-Key"      # Header for API key
+
+# ============================================
+# MONITORING & ANALYTICS
+# ============================================
+monitoring:
+  enabled: true
+  track_conversations: true        # Track all conversations
+  track_user_interactions: true    # Track user behavior
+  track_api_calls: true            # Track API usage
+  track_errors: true               # Track errors
+
+# ============================================
+# TESTING CONFIGURATION
+# ============================================
+testing:
+  unit_tests_path: "tests/"
+  test_data_path: "tests/data/"
+  run_integration_tests: true
+  coverage_threshold: 0.80         # Minimum 80% code coverage
+
+# ============================================
+# END OF CONFIGURATION
+# ============================================

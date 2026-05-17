@@ -1,0 +1,102 @@
+# ==========================================
+# PYTHON FILES
+# ==========================================
+__pycache__/                    # Python cache files
+*.py[cod]                       # Compiled Python files
+*$py.class                      # Python class files
+*.so                            # C extensions
+.Python                         # Python interpreter
+
+# ==========================================
+# VIRTUAL ENVIRONMENT
+# ==========================================
+venv/                           # Virtual environment folder
+env/                            # Alternative name
+ENV/                            # Another alternative
+.venv                           # Hidden venv
+
+# ==========================================
+# BUILD FILES
+# ==========================================
+build/                          # Build directory
+develop-eggs/                   # Development eggs
+dist/                           # Distribution directory
+downloads/                      # Downloads directory
+eggs/                           # Eggs directory
+.eggs/                          # Eggs directory
+lib/                            # Library directory
+lib64/                          # 64-bit library
+parts/                          # Parts directory
+sdist/                          # Source distribution
+var/                            # Variable directory
+wheels/                         # Wheels directory
+
+# ==========================================
+# IDE & EDITOR FILES
+# ==========================================
+.vscode/                        # VS Code settings
+.idea/                          # JetBrains IDE
+*.swp                           # Vim swap files
+*.swo                           # Vim alternate swap
+*.sublime-project              # Sublime Text project
+*.sublime-workspace            # Sublime Text workspace
+
+# ==========================================
+# LOG FILES
+# ==========================================
+*.log                           # Log files
+logs/                           # Logs directory
+*.log.*                         # Rotated logs
+
+# ==========================================
+# DATABASE FILES
+# ==========================================
+*.db                            # SQLite databases
+*.sqlite                        # SQLite databases
+*.sqlite3                       # SQLite3 databases
+
+# ==========================================
+# DATA FILES
+# ==========================================
+data/raw/                       # Raw data (don't upload)
+data/processed/                 # Processed data (don't upload)
+*.csv                           # CSV files (can be large)
+*.json                          # JSON data files
+
+# ==========================================
+# ENVIRONMENT FILES
+# ==========================================
+.env                            # Environment variables (SECRET!)
+.env.local                      # Local environment
+.env.*.local                    # All local env files
+
+# ==========================================
+# OS FILES
+# ==========================================
+.DS_Store                       # Mac OS files
+Thumbs.db                       # Windows thumbnail cache
+.directory                      # Linux directory info
+
+# ==========================================
+# TEST & COVERAGE
+# ==========================================
+.pytest_cache/                  # Pytest cache
+.coverage                       # Coverage report
+htmlcov/                        # HTML coverage report
+.tox/                           # Tox directory
+
+# ==========================================
+# MODELS & WEIGHTS
+# ==========================================
+models/                         # Trained models (usually large)
+*.pkl                           # Pickle files (model files)
+*.h5                            # Keras models
+*.bin                           # Binary model files
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+*.tmp                           # Temporary files
+*.temp                          # Temporary files
+.tmp/                           # Temp directory
+temp/                           # Temp directory
